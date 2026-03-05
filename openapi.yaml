@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: e-Stat キク類輸入統計 API
+  description: e-Statからキク類の輸入実績を取得するためのブリッジAPI。
+  version: 1.0.0
+servers:
+  - url: https://your-deployed-app.vercel.app # ここを実際のデプロイ先URLに置き換えてください
+paths:
+  /imports:
+    get:
+      operationId: getChrysanthemumImports
+      summary: キク類の輸入統計を取得する
+      parameters:
+        - name: appId
+          in: query
+          required: true
+          description: e-Stat APIのアプリケーションID
+          schema:
+            type: string
+        - name: year
+          in: query
+          required: true
+          description: 年 (例: 2024)
+          schema:
+            type: string
+        - name: month
+          in: query
+          required: true
+          description: 月 (例: 01)
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 輸入統計のリスト
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  year:
+                    type: string
+                  month:
+                    type: string
+                  item:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        country:
+                          type: string
+                        quantity:
+                          type: number
+                        value_jpy:
+                          type: number
